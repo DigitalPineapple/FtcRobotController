@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Modules;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-public class ShooterRefactoring {
+public class Shooter {
     private DcMotorEx pollenFlywheelMotor;
     private DcMotorEx nectarFlywheelMotor;
     private Servo pollenGateServo;
@@ -19,7 +19,7 @@ public class ShooterRefactoring {
     private boolean lastGp2LeftBumper = false;
     private boolean lastGp2RightTrigger = false;
     private boolean lastGp2RightBumper = false;
-    public ShooterRefactoring(HardwareMap hardwareMap) {
+    public Shooter(HardwareMap hardwareMap) {
         nectarFlywheelMotor = hardwareMap.get(DcMotorEx.class, "nectarFlywheelMotor");
         pollenFlywheelMotor = hardwareMap.get(DcMotorEx.class, "pollenFlywheelMotor");
         pollenGateServo = hardwareMap.get(Servo.class, "pollenGateServo");
@@ -39,7 +39,6 @@ public class ShooterRefactoring {
         boolean currentGp2RightTrigger = gp2.right_trigger > 0.5;
         boolean currentGp2RightBumper = gp2.right_bumper;
 
-        // Pollen (Positive velocity: +1930)
         if (currentGp2LeftTrigger && !lastGp2LeftTrigger) {
             if (Math.abs(pollenManualVelocity) > 1500) {
                 pollenManualVelocity -= 10.0;
@@ -51,7 +50,6 @@ public class ShooterRefactoring {
             }
         }
 
-        // Nectar (Negative velocity: -2100)
         if (currentGp2RightTrigger && !lastGp2RightTrigger) {
             if (Math.abs(nectarManualVelocity) > 1500) {
                 nectarManualVelocity += 10.0;

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Modules;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -10,11 +10,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class DriveRefactoring {
+public class DriveV2 {
     private Follower follower;
     private boolean lastOptionsButton = false;
 
-    public DriveRefactoring(HardwareMap hardwareMap) {
+    public DriveV2(HardwareMap hardwareMap) {
         follower = Constants.create(hardwareMap);
     }
 
@@ -42,6 +42,9 @@ public class DriveRefactoring {
     }
 
     public void sendTelemetry(Telemetry telemetry) {
-        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Current Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Start X", OpModeStorage.autonomousEndPose.x());
+        telemetry.addData("Start Y", OpModeStorage.autonomousEndPose.y());
+        telemetry.addData("Start Heading (deg)", Math.toDegrees(OpModeStorage.autonomousEndPose.heading()));
     }
 }

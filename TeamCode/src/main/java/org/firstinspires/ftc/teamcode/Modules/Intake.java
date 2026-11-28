@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Modules;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
-public class IntakeRefactoring {
+public class Intake {
     private DcMotor intakeMotor;
     private Servo flowerServo;
     private DcMotor elevatorMotor;
@@ -13,7 +13,7 @@ public class IntakeRefactoring {
     private boolean motorIsSpinning = false;
     private boolean lastButtonState = false;
 
-    public IntakeRefactoring(HardwareMap hardwareMap) {
+    public Intake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         flowerServo = hardwareMap.get(Servo.class, "flowerServo");
         elevatorMotor = hardwareMap.get(DcMotor.class, "elevatorMotor");
