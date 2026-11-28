@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Auto;
 
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -18,6 +18,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.Modules.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Modules.RobotConfig;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Pollen Shooting Auto Qual")

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -10,12 +10,18 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.pedropathing.math.Pose;
+
+import org.firstinspires.ftc.teamcode.Modules.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Modules.RobotConfig;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+
 
 @TeleOp(name = "Field Qualifier TeleOp")
 public class QualifierTeleOpFieldCentric extends OpMode {
 
-    // Subsystem hardware declarations
+    //  hardware declarations
     private Follower follower;
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor intakeMotor;
@@ -50,7 +56,7 @@ public class QualifierTeleOpFieldCentric extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         flowerServo = hardwareMap.get(Servo.class, "flowerServo");
         elevatorMotor = hardwareMap.get(DcMotor.class, "elevatorMotor");
@@ -100,7 +106,7 @@ public class QualifierTeleOpFieldCentric extends OpMode {
         }
         lastOptionsButton = currentOptionsButton;
 
-        // 2. FIELD-CENTRIC DRIVE MECHANICS
+        // 2. FIELD-CENTRIC DRIVING
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
@@ -110,14 +116,14 @@ public class QualifierTeleOpFieldCentric extends OpMode {
         follower.manual(powers);
         follower.update();
 
-        // 3. INTAKE MOTOR TOGGLE (Left Bumper rising-edge)
+        // 3. INTAKE MOTOR
         boolean currentButtonState = gamepad1.left_bumper;
         if (currentButtonState && !lastButtonState) {
             motorIsSpinning = !motorIsSpinning;
         }
         lastButtonState = currentButtonState;
 
-        // 4. INTAKE & ELEVATOR RUN LOGIC (Right Bumper Override)
+        // 4. INTAKE & ELEVATOR REVERSE
         if (gamepad1.right_bumper) {
             intakeMotor.setPower(-RobotConfig.INTAKE_POWER);
             elevatorMotor.setPower(-RobotConfig.ELEVATOR_POWER);
@@ -129,7 +135,7 @@ public class QualifierTeleOpFieldCentric extends OpMode {
             elevatorMotor.setPower(0.0);
         }
 
-        // 5. FLOWER SERVO TOGGLE (Left Trigger sequential snap)
+        // 5. FLOWER SERVO
         boolean currentTriggerState = gamepad1.left_trigger > 0.5;
         if (currentTriggerState && !lastTriggerState) {
             if (currentServoPosition == RobotConfig.FLOWER_SERVO_DOWN_POSITION) {
@@ -141,7 +147,7 @@ public class QualifierTeleOpFieldCentric extends OpMode {
         lastTriggerState = currentTriggerState;
         flowerServo.setPosition(currentServoPosition);
 
-        // 6. GAMEPAD 2 SINGLE-CLICK VELOCITY ADJUSTMENTS (1500 Min / 2500 Max Bounds)
+        // 6. GAMEPAD 2 VELOCITY VARIABLES
         boolean currentGp2LeftTrigger = gamepad2.left_trigger > 0.5;
         boolean currentGp2LeftBumper = gamepad2.left_bumper;
         boolean currentGp2RightTrigger = gamepad2.right_trigger > 0.5;
@@ -176,7 +182,7 @@ public class QualifierTeleOpFieldCentric extends OpMode {
         lastGp2RightTrigger = currentGp2RightTrigger;
         lastGp2RightBumper = currentGp2RightBumper;
 
-        // 7. SHOOTER AUTOMATIC PRE-SPOOL CONTROL
+        // 7. SHOOTER VELOCITY CHECK
         boolean driverWantsToScore = gamepad1.x || gamepad1.b;
         if (driverWantsToScore) {
             pollenFlywheelMotor.setVelocity(pollenManualVelocity);
@@ -199,27 +205,29 @@ public class QualifierTeleOpFieldCentric extends OpMode {
         double nectarRequiredThreshold = nectarFullTarget * RobotConfig.SHOOTER_FULL_POWER_THRESHOLD;
         boolean nectarReady = currentNectarSpeed >= nectarRequiredThreshold;
 
-        // 8. POLLEN GATE CONTROL (Button X)
+        // 8. POLLEN GATE CONTROL
         if (gamepad1.x && pollenReady) {
             pollenGateServo.setPosition(RobotConfig.POLLEN_GATE_SERVO_OPEN_POSITION);
         } else {
             pollenGateServo.setPosition(RobotConfig.POLLEN_GATE_SERVO_CLOSED_POSITION);
         }
 
-        // 9. NECTAR GATE CONTROL (Button B)
+        // 9. NECTAR GATE CONTROL
         if (gamepad1.b && nectarReady) {
             nectarGateServo.setPosition(RobotConfig.NECTAR_GATE_SERVO_OPEN_POSITION);
         } else {
             nectarGateServo.setPosition(RobotConfig.NECTAR_GATE_SERVO_CLOSED_POSITION);
         }
 
-        // 10. DIAGNOSTIC DATA MONITORING
-        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        telemetry.addData("Pollen Target", pollenManualVelocity);
-        telemetry.addData("Nectar Target", nectarManualVelocity);
-        telemetry.addData("Pollen Vel", currentPollenSpeed + " / " + pollenRequiredThreshold);
-        telemetry.addData("Nectar Vel", currentNectarSpeed + " / " + nectarRequiredThreshold);
-        telemetry.addData("Runtime", runtime.toString());
-        telemetry.update();
+        telemetry.addData("Heading (deg)", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Pollen Target", Math.abs(pollenManualVelocity));
+        telemetry.addData("Pollen Threshold", pollenRequiredThreshold);
+        telemetry.addData("Pollen Actual Vel", currentPollenSpeed);
+        telemetry.addData("Nectar Target", Math.abs(nectarManualVelocity));
+        telemetry.addData("Nectar Threshold", nectarRequiredThreshold);
+        telemetry.addData("Nectar Actual Vel", currentNectarSpeed);
+
+
+
     }
 }
