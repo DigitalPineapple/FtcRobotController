@@ -54,12 +54,12 @@ public class ShooterRefactoring {
         // Nectar (Negative velocity: -2100)
         if (currentGp2RightTrigger && !lastGp2RightTrigger) {
             if (Math.abs(nectarManualVelocity) > 1500) {
-                nectarManualVelocity += 10.0; // Moves closer to 0 (slower)
+                nectarManualVelocity += 10.0;
             }
         }
         if (currentGp2RightBumper && !lastGp2RightBumper) {
             if (Math.abs(nectarManualVelocity) < 2500) {
-                nectarManualVelocity -= 10.0; // Moves further negative (faster)
+                nectarManualVelocity -= 10.0;
             }
         }
 
@@ -68,7 +68,6 @@ public class ShooterRefactoring {
         lastGp2RightTrigger = currentGp2RightTrigger;
         lastGp2RightBumper = currentGp2RightBumper;
 
-        // 7. SHOOTER VELOCITY CHECK
         boolean driverWantsToScore = gp1.x || gp1.b;
         if (driverWantsToScore) {
             pollenFlywheelMotor.setVelocity(pollenManualVelocity);
@@ -78,27 +77,23 @@ public class ShooterRefactoring {
             nectarFlywheelMotor.setVelocity(nectarManualVelocity * 0.75);
         }
 
-        // Isolate absolute speed values for comparison checks
         double currentPollenSpeed = Math.abs(pollenFlywheelMotor.getVelocity());
         double currentNectarSpeed = Math.abs(nectarFlywheelMotor.getVelocity());
         double pollenFullTarget = Math.abs(pollenManualVelocity);
         double nectarFullTarget = Math.abs(nectarManualVelocity);
 
-        // Threshold targets update dynamically as Gamepad 2 modifies targets
         double pollenRequiredThreshold = pollenFullTarget * RobotConfig.SHOOTER_FULL_POWER_THRESHOLD;
         boolean pollenReady = currentPollenSpeed >= pollenRequiredThreshold;
 
         double nectarRequiredThreshold = nectarFullTarget * RobotConfig.SHOOTER_FULL_POWER_THRESHOLD;
         boolean nectarReady = currentNectarSpeed >= nectarRequiredThreshold;
 
-        // 8. POLLEN GATE CONTROL
         if (gp1.x && pollenReady) {
             pollenGateServo.setPosition(RobotConfig.POLLEN_GATE_SERVO_OPEN_POSITION);
         } else {
             pollenGateServo.setPosition(RobotConfig.POLLEN_GATE_SERVO_CLOSED_POSITION);
         }
 
-        // 9. NECTAR GATE CONTROL
         if (gp1.b && nectarReady) {
             nectarGateServo.setPosition(RobotConfig.NECTAR_GATE_SERVO_OPEN_POSITION);
         } else {

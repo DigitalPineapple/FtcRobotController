@@ -24,7 +24,6 @@ public class DriveRefactoring {
     }
 
     public void update(Gamepad gamepad) {
-        // 1. FIELD ORIENTATION RESET (Gamepad Options)
         boolean currentOptionsButton = gamepad.options;
         if (currentOptionsButton && !lastOptionsButton) {
             Pose resetPose = new Pose(follower.pose().x(), follower.pose().y(), 0.0);
@@ -32,7 +31,6 @@ public class DriveRefactoring {
         }
         lastOptionsButton = currentOptionsButton;
 
-        // 2. FIELD-CENTRIC DRIVING
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad.left_stick_y,
                 -gamepad.left_stick_x,
