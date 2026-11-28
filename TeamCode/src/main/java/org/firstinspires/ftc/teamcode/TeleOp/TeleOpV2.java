@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Modules.DriveV2;
 import org.firstinspires.ftc.teamcode.Modules.IntakeV2;
 import org.firstinspires.ftc.teamcode.Modules.ShooterV2;
 
-@TeleOp(name = "Field Qualifier TeleOp")
+@TeleOp(name = "Newest TeleOp")
 public class TeleOpV2 extends OpMode {
 
     private DriveV2 drive;
