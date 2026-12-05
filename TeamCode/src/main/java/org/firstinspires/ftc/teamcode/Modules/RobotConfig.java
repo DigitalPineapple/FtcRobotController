@@ -16,4 +16,11 @@ public class RobotConfig {
     public static double NECTAR_GATE_SERVO_CLOSED_POSITION = 0.52;
     public static double NECTAR_GATE_SERVO_OPEN_POSITION = 0.33;
     public static double SHOOTER_FULL_POWER_THRESHOLD = 0.96;
+    public static double GOAL_X = 72.0;
+    public static double GOAL_Y = 144.0;
+    public static double TURRET_CENTER_POS = 0.50;
+    public static double TURRET_MIN_POS = 0.15;
+    public static double TURRET_MAX_POS = 0.85;
+    public static double TURRET_GEAR_RATIO = 1.0;
+    public static double TURRET_SERVO_RANGE_DEG = 350.0;
 }
