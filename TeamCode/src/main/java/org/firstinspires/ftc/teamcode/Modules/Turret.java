@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.Modules;
 
 import static org.firstinspires.ftc.teamcode.Modules.RobotConfig.*;
@@ -34,8 +35,19 @@ public class Turret {
     }
 
     public void aimAtGoal(Pose robotPose) {
-        double dx = GOAL_X - robotPose.x();
-        double dy = GOAL_Y - robotPose.y();
+
+        double heading = robotPose.heading();
+
+        double turretX = robotPose.x()
+                + TURRET_OFFSET_X * Math.cos(heading)
+                - TURRET_OFFSET_Y * Math.sin(heading);
+
+        double turretY = robotPose.y()
+                + TURRET_OFFSET_X * Math.sin(heading)
+                + TURRET_OFFSET_Y * Math.cos(heading);
+
+        double dx = GOAL_X - turretX;
+        double dy = GOAL_Y - turretY;
 
         double targetHeading = Math.atan2(dy, dx);
 

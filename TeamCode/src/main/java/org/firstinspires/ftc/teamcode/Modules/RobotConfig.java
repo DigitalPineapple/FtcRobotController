@@ -23,4 +23,6 @@ public class RobotConfig {
     public static double TURRET_MAX_POS = 0.85;
     public static double TURRET_GEAR_RATIO = 1.0;
     public static double TURRET_SERVO_RANGE_DEG = 350.0;
+    public static double TURRET_OFFSET_X = 0.00;
+    public static double TURRET_OFFSET_Y = 0.00;
 }
