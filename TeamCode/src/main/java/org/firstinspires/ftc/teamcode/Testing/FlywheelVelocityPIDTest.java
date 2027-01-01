@@ -41,8 +41,8 @@ public class FlywheelVelocityPIDTest extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        motor1 = hardwareMap.get(DcMotorEx.class, "turretShooter");
-        motor2 = hardwareMap.get(DcMotorEx.class, "turretShooter2");
+        motor1 = hardwareMap.get(DcMotorEx.class, "pollenMotor1");
+        motor2 = hardwareMap.get(DcMotorEx.class, "pollenMotor2");
 
         motor1.setDirection(DcMotor.Direction.FORWARD);
         motor2.setDirection(DcMotor.Direction.REVERSE);

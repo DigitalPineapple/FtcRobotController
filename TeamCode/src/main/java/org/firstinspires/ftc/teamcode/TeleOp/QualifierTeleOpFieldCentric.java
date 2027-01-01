@@ -18,7 +18,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 
 
-@TeleOp(name = "Field Qualifier TeleOp")
+@TeleOp(name = "Field Qualifier TeleOp0")
 public class QualifierTeleOpFieldCentric extends OpMode {
 
     //  hardware declarations
